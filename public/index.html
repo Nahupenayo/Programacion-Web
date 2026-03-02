@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tienda de Café - Desde 2007 tostando tu café. Descubre nuestros cafés premium: Barista, Scegliere, Minka, Colombia y más.">
+    <meta name="keywords" content="café, tienda de café, café premium, barista, café colombia, café brasil">
+    <title>Home - Tienda de Café</title>
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <a href="login.html" class="btn-login-header">Iniciar Sesión</a>
+</head>
+
+<body>
+    <header>
+        <h1> Tienda de Café</h1>
+        
+        <!-- Actividad grupo1-->
+        <button class="menu-hamburguesa" id="menuHamb" aria-label="Abrir menú de navegación">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        
+        <nav class="menu-tienda" id="menuNav">
+            <a href="https://tiendadecafe.com.ar/tienda/">Nuestro Café</a>
+            <a href="https://tiendadecafe.com.ar/tutoriales/">Tutoriales</a>
+            <a href="https://tiendadecafe.com.ar/locales/">Locales</a>
+            <a href="https://tiendadecafe.com.ar/menu-tienda/">Nuestro Menú</a>
+            <a href="https://tiendadecafe.com.ar/trabaja-en-tdc/">Trabaja con Nosotros</a>
+            <a href="https://tiendadecafe.com.ar/franquicias/">Franquicias</a>
+            <a href="https://tiendadecafe.com.ar/contacto/">Contacto</a>
+        </nav>
+    </header>
+    
+    <h2>"Desde 2007 Tostando tu Café"</h2>
+
+
+    <section>
+        <h3>Nuestros Productos</h3>
+        <ul class="productos-lista">
+            <li>
+                <p>Café Brasil</p>
+                <img src="https://tiendadecafe.com.ar/wp-content/uploads/2021/03/Productos_cafe_packs_BRASIL_frente.jpg" alt="Paquete de Café Brasil de Tienda de Café" width="200" height="200">
+            </li>
+            <li>
+                <p>Café Barista</p>
+                <img src="https://tiendadecafe.com.ar/wp-content/uploads/2021/03/Productos_cafe_packs_BARISTA_frente.jpg" alt="Paquete de Café Barista, nuestro blend tradicional" width="200" height="200">
+            </li>
+            <li>
+                <p>Café Minka</p>
+                <img src="https://tiendadecafe.com.ar/wp-content/uploads/2021/03/Productos_cafe_packs_MINKA_frente.jpg" alt="Paquete de Café Minka de cuerpo intenso" width="200" height="200">
+            </li>
+            <li>
+                <p>Café Colombia</p>
+                <img src="https://tiendadecafe.com.ar/wp-content/uploads/2021/03/Productos_cafe_packs_COLOMBIA_frente.jpg" alt="Paquete de Café Colombia varietal clásico" width="200" height="200">
+            </li>
+            <li>
+                <p>Café Scegliere</p>
+                <img src="https://tiendadecafe.com.ar/wp-content/uploads/2021/03/Productos_cafe_packs_SCEGLIERE_frente.jpg" alt="Paquete de Café Scegliere, combinación unica" width="200" height="200">
+            </li>
+            <li>
+                <p>Café Descafeinado</p>
+                <img src="https://tiendadecafe.com.ar/wp-content/uploads/2021/03/Productos_cafe_packs_descaf_frente.jpg" alt="Paquete de Café Descafeinado de Colombia" width="200" height="200">
+            </li>
+            <li>
+                <p>Capsulas de Café Barista</p>
+                <img src="https://tiendadecafe.com.ar/wp-content/uploads/2021/04/capsulas_taza_barista.jpg" alt="Cápsulas de café compatibles Barista" width="200" height="200">
+            </li>
+            <li>
+                <p>Capsulas de Café Scegliere</p>
+                <img src="https://tiendadecafe.com.ar/wp-content/uploads/2021/04/capsulas_taza_scegliere.jpg" alt="Cápsulas de café compatibles Scegliere" width="200" height="200">
+            </li>
+            <li>
+                <p>Capsulas de Café Colombia</p>
+                <img src="https://tiendadecafe.com.ar/wp-content/uploads/2021/04/capsulas_taza_colombia.jpg" alt="Cápsulas de café compatibles Colombia" width="200" height="200">
+            </li>
+            <li>
+                <p>Capsulas de Café Minka</p>
+                <img src="https://tiendadecafe.com.ar/wp-content/uploads/2021/04/capsulas_taza_minka.jpg" alt="Cápsulas de café compatibles Minka" width="200" height="200">
+            </li>
+        </ul>
+    </section>
+
+    <!-- (Actividad grupo5) -->
+<section class="lista-dinamica-seccion">
+    <h2> Nuestras Ofertas Destacadas</h2>
+    <div id="listaDinamica" class="lista-dinamica"> </div>
+</section>
+
+    <div class="seccion-contenedor">
+        <h2>Secretos del Barista</h2>
+        <a href="https://tiendadecafe.com.ar/metodos-espresso/" class="seccion-enlace">Aprende a hacer tu Café como un experto</a>
+    </div>
+
+    <div class="seccion-contenedor">
+        <h2>Nuestros Platos</h2>
+        <a href="https://tiendadecafe.com.ar/menu-tienda/" class="seccion-enlace">Conoce todo lo que podes encontrar en nuestros locales</a>
+    </div>
+
+    <article>
+        <h2>¿Cuál vas a Elegir Hoy?</h2>
+        <ul>
+            <li>
+                <strong>Barista</strong>
+                <p>Nuestro tradicional house blend, el hijo prodigio de la casa. Granos provenientes de Brasil, nos permiten obtener este café pleno, de cuerpo medio, sin acidez ni amargor. Si lo vas a tomar en tu casa, te vas a sentir bien cerca de la tienda.</p>
+            </li>
+            <li>
+                <strong>Scegliere</strong>
+                <p>Una combinación unica, lograda por la combinacion de tres variantes: Brasil Santos Mogiana, Colombia Supremo y Moka. Un café de cuerpo medio, levemente acidulado y estructuralmente complejo.</p>
+            </li>
+            <li>
+                <strong>Minka</strong>
+                <p>Este blend nos regala un café de gran cuerpo, con un sabor especiado. Si sos amante del café intenso, te vas a enamorar de nuestro Minka.</p>
+            </li>
+            <li>
+                <strong>Colombia</strong>
+                <p>Nuestro varietal clásico. Adentrate en las regiones colombianas con este café de cuerpo suave, gusto frutado, aroma floral y una delicada acidez. Inconfundible.</p>
+            </li>
+            <li>
+                <strong>Descafeinado</strong>
+                <p>Si querés disfrutar un exquisito café, pero reducir tu dosis diaria de cafeína, este es tu blend! Café originario de Colombia, suave, de cuerpo medio y un aroma que te invita a probarlo. Recomendado para aquellas personas sensibles a la cafeina.</p>
+            </li>
+            <li>
+                <strong>Brasil</strong>
+                <p>Un café de cuerpo suave, y baja acidez hacen de BRASIL el ideal para tus preparaciones de café filtrado.</p>
+            </li>
+        </ul>
+    </article>
+
+    <div class="seccion-contenedor">
+        <h2>Siempre hay una Tienda Cerca Tuyo</h2>
+        <a href="https://tiendadecafe.com.ar/locales/" class="seccion-enlace">Encontrá nuestra sucursal más cercana</a>
+    </div>
+
+        <!--  (actividad grupo2) -->
+<div class="oferta-especial">
+    <div class="oferta-contenido">
+        <h3> ¡OFERTA ESPECIAL! </h3>
+        <h2>Café Barista</h2>
+        <p class="descuento">30% DE DESCUENTO</p>
+        <p class="precio-original">Precio normal: <span>$8.000</span></p>
+        <p class="precio-oferta">¡Ahora solo a $2.400!</p>
+        
+        <div class="contador">
+            <p>La oferta termina en:</p>
+            <div class="tiempo">
+                <div class="tiempo-unidad">
+                    <span id="horas" class="numero">00</span>
+                    <span class="etiqueta">Horas</span>
+                </div>
+                <div class="separador">:</div>
+                <div class="tiempo-unidad">
+                    <span id="minutos" class="numero">00</span>
+                    <span class="etiqueta">Minutos</span>
+                </div>
+                <div class="separador">:</div>
+                <div class="tiempo-unidad">
+                    <span id="segundos" class="numero">00</span>
+                    <span class="etiqueta">Segundos</span>
+                </div>
+            </div>
+        </div>
+        
+        <a href="https://tiendadecafe.com.ar/tienda/" class="boton-comprar">¡Comprar Ahora!</a>
+    </div>
+</div>
+
+
+    <h2>¡Suscribite para recibir descuentos y novedades exclusivas!</h2> 
+
+    <form id="formulario" method="POST"  action="/api/suscribir">
+        <fieldset>
+            <legend>Completa los siguientes Campos</legend>
+
+            <div>
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu Nombre" required>
+            </div>
+
+            <div>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Tu email" required>
+            </div>
+
+            <div>
+                <input type="submit" value="Suscribirme">
+            </div>
+        </fieldset>
+    </form>
+
+    
+    <div id="modalOverlay" class="modal-overlay">
+        <div id="modalContenido" class="modal-contenido">
+            <button class="modal-cerrar" onclick="cerrarModal()">&times;</button>
+            <div id="modalIcono" class="modal-icono"></div>
+            <h2 id="modalTitulo" class="modal-titulo"></h2>
+            <p id="modalMensaje" class="modal-mensaje"></p>
+            <button class="modal-boton" onclick="cerrarModal()">Aceptar</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© Copyright 2021 Tienda de Café - Todos los derechos reservados.</p>
+        <p>Todos los logos, productos, marcas y nombres aquí utilizados son propiedad registrada.</p>
+    </footer>
+
+    <!-- (actividad grupo1) -->
+    <script>
+        const menuToggle = document.getElementById('menuHamb');
+        const menuNav = document.getElementById('menuNav');
+
+        menuToggle.addEventListener('click', function() {
+            menuNav.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+
+        const menuLinks = menuNav.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                menuNav.classList.remove('active');
+                menuToggle.classList.remove('active');
+            });
+        });
+    </script>
+
+<!--(actividad grupo 2)-->
+<script>
+
+    let tiempoRestante = 3600; 
+    let intervaloReferencia = null;
+
+    
+    function actualizarContador() {
+        
+        let horas = Math.floor(tiempoRestante / 3600);
+        let minutos = Math.floor((tiempoRestante % 3600) / 60);
+        let segundos = tiempoRestante % 60;
+
+        
+        horas = horas < 10 ? '0' + horas : horas;
+        minutos = minutos < 10 ? '0' + minutos : minutos;
+        segundos = segundos < 10 ? '0' + segundos : segundos;
+
+        
+        document.getElementById('horas').textContent = horas;
+        document.getElementById('minutos').textContent = minutos;
+        document.getElementById('segundos').textContent = segundos;
+    }
+
+    
+    function iniciarTimer() {
+        
+        if (intervaloReferencia !== null) {
+            return;
+        }
+
+        
+        actualizarContador();
+
+       
+        intervaloReferencia = setInterval(function() {
+            tiempoRestante--; 
+
+            
+            actualizarContador();
+
+            
+            console.log('Tiempo restante: ' + tiempoRestante + ' segundos');
+
+            
+            if (tiempoRestante <= 0) {
+                console.log("¡Oferta finalizada!");
+                clearInterval(intervaloReferencia);
+                intervaloReferencia = null;
+                
+                
+                document.querySelector('.oferta-especial').innerHTML = 
+                    '<div class="oferta-contenido"><h2>¡La oferta finalizo!</h2><p>Espera nuestras proximas ofertas</p></div>';
+            }
+        }, 1000); 
+    }
+
+    
+    iniciarTimer();
+</script>
+<!-- (Actividad grupo5) -->
+<script>
+    async function cargarListaDinamica() {
+        const contenedor = document.getElementById('listaDinamica');
+        
+        if (!contenedor) {
+            console.error(' No se encontró el elemento con id="listaDinamica"');
+            return;
+        }
+        
+        try {
+            console.log(' Cargando lista dinamica...');
+            
+            const response = await fetch('/api/lista-dinamica');
+            
+            console.log(' Status:', response.status);
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const elementos = await response.json();
+            
+            console.log(' Datos recibidos:', elementos);
+            console.log(' Total elementos:', elementos.length);
+            
+            contenedor.innerHTML = '';
+            
+            elementos.forEach(elemento => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'item-lista';
+                
+                itemDiv.innerHTML = `
+                    <h3>${elemento.titulo}</h3>
+                    <p>${elemento.descripcion}</p>
+                    <p class="precio">$${elemento.precio.toLocaleString()}</p>
+                `;
+                
+                contenedor.appendChild(itemDiv);
+            });
+            
+            console.log(' Lista renderizada exitosamente');
+            
+        } catch (error) {
+            console.error(' Error:', error);
+            contenedor.innerHTML = '<p style="color: red;">Error al cargar las ofertas. Intenta recargar la pagina.</p>';
+        }
+    }
+    
+    document.addEventListener('DOMContentLoaded', cargarListaDinamica);
+</script>
+
+
+<script>
+    function mostrarModal(tipo, titulo, mensaje) {
+        const modal = document.getElementById('modalOverlay');
+        const contenido = document.getElementById('modalContenido');
+        const icono = document.getElementById('modalIcono');
+        const tituloElement = document.getElementById('modalTitulo');
+        const mensajeElement = document.getElementById('modalMensaje');
+        
+        if (tipo === 'success') {
+            contenido.className = 'modal-contenido success';
+            tituloElement.textContent = titulo || '¡Felicidades!';
+        } else if (tipo === 'error') {
+            contenido.className = 'modal-contenido error';
+            icono.textContent = '⚠️';
+            tituloElement.textContent = titulo || 'Diablos';
+        } else {
+            contenido.className = 'modal-contenido';
+            icono.textContent = 'ℹ️';
+            tituloElement.textContent = titulo || 'Informacion';
+        }
+        
+        mensajeElement.textContent = mensaje;
+        modal.classList.add('active');
+    }
+    
+    function cerrarModal() {
+        const modal = document.getElementById('modalOverlay');
+        modal.classList.remove('active');
+    }
+    
+    document.getElementById('modalOverlay').addEventListener('click', function(e) {
+        if (e.target === this) {
+            cerrarModal();
+        }
+    });
+</script>
+
+
+<script>
+    document.getElementById('formulario').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const nombre = document.getElementById('nombre').value;
+        const email = document.getElementById('email').value;
+        
+
+        if (nombre.trim() === '' || email.trim() === '') {
+            mostrarModal('error', 'Campos incompletos', 'Por favor completa todos los campos');
+            return;
+        }
+        
+        if (nombre.trim().length < 2) {
+            mostrarModal('error', 'Nombre muy corto', 'El nombre debe tener al menos 2 caracteres');
+            return;
+        }
+        
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            mostrarModal('error', 'Email no valido', 'Por favor ingrese un email valido');
+            return;
+        }
+        
+        try {
+            const response = await fetch('/api/suscribir', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ nombre, email })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                mostrarModal('success', '¡Bienvenido a Tienda de Cafe!', '<<Gracias por suscribirte>> Pronto recibiras nuestras mejores ofertas y novedades exclusivas en tu email.');
+                this.reset();
+            } else {
+                mostrarModal('error', 'Error al suscribirse', data.message);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            mostrarModal('error', 'Error de conexion', 'No pudimos conectar con el servidor. Por favor intenta nuevamente.');
+        }
+    });
+</script>
+
+</body>
+</html>

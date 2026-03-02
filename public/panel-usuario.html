@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Panel - Tienda de Café</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+
+<header>
+    <h1>Home-Tienda de Cafe</h1>    
+    <div class="header-info">
+        <span id="nombreUsuario">Cargando...</span>
+        <span class="badge-usuario">USUARIO</span>
+        <button class="btn-logout" onclick="cerrarSesion()">Cerrar Sesión</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- Bienvenida -->
+    <div class="bienvenida">
+        <h2>¡Bienvenido, <span id="nombreBienvenida">Usuario</span>!</h2>
+        <p>Te ofrecemos nuestro catalogo de productos y ofertas especiales para vos</p>
+    </div>
+
+
+    <!-- Catálogo de productos -->
+    <div class="panel">
+        <div class="panel-header">
+            <h2>Nuestros Productos Especiales</h2>
+        </div>
+        <div class="panel-body">
+            <div id="productosGrid" class="productos-grid">
+                <div class="loading">Cargando productos</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Verificar sesión
+    const rol = localStorage.getItem('rol');
+    const usuario = localStorage.getItem('usuario');
+
+    if (!localStorage.getItem('logueado')) {
+        window.location.href = 'login.html';
+    }
+
+    // Si es admin, mandarlo a su panel
+    if (rol === 'administrador') {
+        window.location.href = 'admin.html';
+    }
+
+    const nombre = usuario || 'Usuario';
+    document.getElementById('nombreUsuario').textContent =  nombre;
+    document.getElementById('nombreBienvenida').textContent = nombre;
+
+    function cerrarSesion() {
+        localStorage.clear();
+        window.location.href = 'login.html';
+    }
+
+    // Cargar productos desde la API
+    async function cargarProductos() {
+        const contenedor = document.getElementById('productosGrid');
+        try {
+            const res = await fetch('/api/lista-dinamica');
+            const productos = await res.json();
+
+            contenedor.innerHTML = '';
+            productos.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'producto-card';
+                card.innerHTML = `
+                    <img src="${p.imagen}" alt="${p.titulo}" onerror="this.src='https://via.placeholder.com/250x180?text=Café'">
+                    <div class="producto-info">
+                        <h3>${p.titulo}</h3>
+                        <p>${p.descripcion}</p>
+                        <span class="precio">$${p.precio.toLocaleString('es-AR')}</span>
+                    </div>
+                `;
+                contenedor.appendChild(card);
+            });
+        } catch (err) {
+            contenedor.innerHTML = '<div class="loading" style="color:red">Error al cargar productos.</div>';
+        }
+    }
+
+    cargarProductos();
+</script>
+
+</body>
+</html>

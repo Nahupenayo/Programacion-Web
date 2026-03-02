@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - Tienda de Café</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header>
+    <h1>Bienvenido al Panel de Administrador</h1>
+    <div class="header-info">
+        <span id="nombreAdmin">Cargandoo</span>
+        <span class="badge-admin">ADMIN</span>
+        <button class="btn-logout" onclick="cerrarSesion()">Cerrar Sesión</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="numero" id="totalContactos">-</div>
+            <p>Suscriptores totales</p>
+        </div>
+        <div class="stat-card">
+            <div class="numero">6</div>
+            <p>Productos en catalogo</p>
+        </div>
+    </div>
+
+
+    <div class="panel">
+        <div class="panel-header">
+            <h2>Gestion de Suscriptores</h2>
+            <button class="btn btn-primary" onclick="cargarContactos()">Actualizar</button>
+        </div>
+        <div class="panel-body">
+
+
+            <div class="form-agregar">
+                <div class="form-group">
+                    <label for="nuevoNombre">Nombre</label>
+                    <input type="text" id="nuevoNombre" placeholder="Nombre del suscriptor">
+                </div>
+                <div class="form-group">
+                    <label for="nuevoEmail">Email</label>
+                    <input type="email" id="nuevoEmail" placeholder="email@ejemplo.com">
+                </div>
+                <button class="btn btn-primary" onclick="agregarContacto()">Agregar</button>
+            </div>
+
+            <div id="alerta" class="alerta"></div>
+
+            
+            <div id="tablaContenedor">
+                <div class="loading">Actualice nuevamente</div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    const rol = localStorage.getItem('rol');
+    const usuario = localStorage.getItem('usuario');
+
+    if (!localStorage.getItem('logueado') || rol !== 'administrador') {
+        window.location.href = 'login.html';
+    }
+
+    document.getElementById('nombreAdmin').textContent = (usuario || 'Admin');
+
+    function cerrarSesion() {
+        localStorage.clear();
+        window.location.href = 'login.html';
+    }
+
+    function mostrarAlerta(msg, tipo) {
+        const alerta = document.getElementById('alerta');
+        alerta.textContent = msg;
+        alerta.className = `alerta ${tipo} show`;
+        setTimeout(() => alerta.classList.remove('show'), 4000);
+    }
+
+    async function cargarContactos() {
+        const contenedor = document.getElementById('tablaContenedor');
+        contenedor.innerHTML = '<div class="loading">Cargandoo</div>';
+
+        try {
+            const res = await fetch('/api/contactos');
+            const data = await res.json();
+
+            document.getElementById('totalContactos').textContent = data.total || 0;
+
+            if (!data.data || data.data.length === 0) {
+                contenedor.innerHTML = '<div class="loading">No hay suscriptores registrados.</div>';
+                return;
+            }
+
+            let html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Fecha Registro</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            data.data.forEach(c => {
+                const fecha = c.fecha_registro ? new Date(c.fecha_registro).toLocaleDateString('es-AR') : '-';
+                html += `
+                    <tr id="fila-${c.id}">
+                        <td>${c.id}</td>
+                        <td id="nombre-${c.id}">${c.nombre}</td>
+                        <td id="email-${c.id}">${c.email}</td>
+                        <td>${fecha}</td>
+                        <td>
+                            <div class="td-acciones">
+                                <button class="btn btn-edit" onclick="activarEdicion(${c.id}, '${c.nombre}', '${c.email}')">Editar</button>
+                                <button class="btn btn-danger" onclick="eliminarContacto(${c.id})">Eliminar</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            contenedor.innerHTML = html;
+
+        } catch (err) {
+            contenedor.innerHTML = '<div class="loading" style="color:red">Error al cargar datos.</div>';
+        }
+    }
+
+    
+    async function agregarContacto() {
+        const nombre = document.getElementById('nuevoNombre').value.trim();
+        const email = document.getElementById('nuevoEmail').value.trim();
+
+        if (!nombre || !email) {
+            mostrarAlerta('Completá nombre y email.', 'error');
+            return;
+        }
+
+        try {
+            const res = await fetch('/api/suscribir', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nombre, email })
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                mostrarAlerta('Suscriptor agregado correctamente.', 'success');
+                document.getElementById('nuevoNombre').value = '';
+                document.getElementById('nuevoEmail').value = '';
+                cargarContactos();
+            } else {
+                mostrarAlerta(data.message, 'error');
+            }
+        } catch (err) {
+            mostrarAlerta('Error al conectar con el servidor.', 'error');
+        }
+    }
+
+    
+    function activarEdicion(id, nombre, email) {
+        document.getElementById(`nombre-${id}`).innerHTML = 
+            `<input class="edit-input" id="edit-nombre-${id}" value="${nombre}">`;
+        document.getElementById(`email-${id}`).innerHTML = 
+            `<input class="edit-input" id="edit-email-${id}" value="${email}">`;
+
+        const acciones = document.querySelector(`#fila-${id} .td-acciones`);
+        acciones.innerHTML = `
+            <button class="btn btn-save" onclick="guardarEdicion(${id})">Guardar</button>
+            <button class="btn btn-cancel" onclick="cargarContactos()">Cancelar</button>
+        `;
+    }
+
+    
+    async function guardarEdicion(id) {
+        const nombre = document.getElementById(`edit-nombre-${id}`).value.trim();
+        const email = document.getElementById(`edit-email-${id}`).value.trim();
+
+        if (!nombre || !email) {
+            mostrarAlerta('Nombre y email no pueden estar vacíos.', 'error');
+            return;
+        }
+
+        try {
+            const res = await fetch(`/api/contactos/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nombre, email })
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                mostrarAlerta('Contacto actualizado correctamente.', 'success');
+                cargarContactos();
+            } else {
+                mostrarAlerta(data.message, 'error');
+            }
+        } catch (err) {
+            mostrarAlerta('Error al guardar cambios.', 'error');
+        }
+    }
+
+
+    function eliminarContacto(id) {
+    const modal = document.getElementById('modalEliminar');
+    modal.style.display = 'flex';
+
+    document.getElementById('btnConfirmarEliminar').onclick = async () => {
+        cerrarModalEliminar();
+        try {
+            const res = await fetch(`/api/contactos/${id}`, { method: 'DELETE' });
+            const data = await res.json();
+            if (data.success) {
+                mostrarAlerta('Suscriptor eliminado.', 'success');
+                cargarContactos();
+            } else {
+                mostrarAlerta( data.message, 'error');
+            }
+        } catch (err) {
+            mostrarAlerta('Error al eliminar.', 'error');
+        }
+    };
+}
+
+function cerrarModalEliminar() {
+    document.getElementById('modalEliminar').style.display = 'none';
+}
+
+
+document.getElementById('modalEliminar').addEventListener('click', function(e) {
+    if (e.target === this) cerrarModalEliminar();
+});
+
+    cargarContactos();
+</script>
+
+<div id="modalEliminar" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:9999; justify-content:center; align-items:center;">
+    <div style="background:white; border-radius:16px; padding:35px; max-width:400px; width:90%; text-align:center; box-shadow: 0 20px 60px rgba(0,0,0,0.4);">
+        <div style="font-size:55px; margin-bottom:15px;"></div>
+        <h3 style="font-family:'Playfair Display',serif; color:#3E2723; font-size:22px; margin-bottom:10px;">¿Eliminar suscriptor?</h3>
+        <p style="color:#666; margin-bottom:25px; font-size:15px;">Esta acción no se puede deshacer</p>
+        <div style="display:flex; gap:12px; justify-content:center;">
+            <button onclick="cerrarModalEliminar()" style="padding:10px 25px; border-radius:8px; border:2px solid #ccc; background:white; cursor:pointer; font-size:14px; font-weight:600; color:#555;">Cancelar</button>
+            <button id="btnConfirmarEliminar" style="padding:10px 25px; border-radius:8px; border:none; background:#e53935; color:white; cursor:pointer; font-size:14px; font-weight:600;">Si, eliminar</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>
